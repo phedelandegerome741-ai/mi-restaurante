@@ -1,0 +1,196 @@
+ <!DOCTYPE html>
+<html>
+
+<head>
+<title>Mi restaurante sushi</title>
+
+<style>
+body {
+background-color: black;
+color: white;
+text-align: center;
+font-family: Arial;
+}
+
+.contenedor {
+display: flex;
+justify-content: center;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+.producto {
+background-color: #111;
+border: 1px solid white;
+margin: 20px;
+padding: 20px;
+border-radius: 10px;
+width: 250px;
+}
+
+img {
+width: 150px;
+border-radius: 10px;
+margin-bottom: 10px;
+}
+
+button {
+background-color: red;
+color: white;
+border: none;
+padding: 10px;
+cursor: pointer;
+}
+
+h1 {
+color: orange;
+}
+
+input {
+padding: 8px;
+width: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Mi Restaurante Sushi</h1>
+<p>Menú online</p>
+
+<!-- PRODUCTOS -->
+<div class="contenedor">
+
+<div class="producto">
+<h3>California Roll</h3>
+<img src="https://via.placeholder.com/150">
+<p>Precio 5000 CLP</p>
+<button onclick="agregarAlCarrito('California Roll', 5000)">Agregar</button>
+</div>
+
+<div class="producto">
+<h3>Tempura Roll</h3>
+<img src="https://via.placeholder.com/150">
+<p>Precio 5500 CLP</p>
+<button onclick="agregarAlCarrito('Tempura Roll', 5500)">Agregar</button>
+</div>
+
+<div class="producto">
+<h3>Dragon Roll</h3>
+<img src="https://via.placeholder.com/150">
+<p>Precio 6000 CLP</p>
+<button onclick="agregarAlCarrito('Dragon Roll', 6000)">Agregar</button>
+</div>
+
+</div>
+
+<!-- CARRITO -->
+<h2>Carrito</h2>
+<ul id="carrito"></ul>
+<p>Total: <span id="total">0</span> CLP</p>
+<p>Cantidad: <span id="cantidad">0</span></p>
+<p>Delivery: <span id="delivery">0</span> CLP</p>
+
+<button onclick="vaciarCarrito()">Vaciar carrito</button>
+
+<!-- DATOS CLIENTE -->
+<h3>Datos del cliente</h3>
+<input type="text" id="nombre" placeholder="Tu nombre"><br><br>
+<input type="text" id="direccion" placeholder="Tu dirección"><br><br>
+<input type="number" id="km" placeholder="Distancia en km"><br><br>
+
+<!-- BOTÓN ENVIAR -->
+<button onclick="enviarPedido()">Enviar pedido por WhatsApp</button>
+
+<!-- SCRIPT -->
+<script>
+
+let carrito = [];
+let total = 0;
+let cantidad = 0;
+
+function agregarAlCarrito(nombre, precio) {
+let lista = document.getElementById("carrito");
+let item = document.createElement("li");
+item.textContent = nombre + " - " + precio + " CLP";
+lista.appendChild(item);
+
+carrito.push(nombre);
+
+total += precio;
+cantidad++;
+
+document.getElementById("total").textContent = total;
+document.getElementById("cantidad").textContent = cantidad;
+}
+
+function vaciarCarrito() {
+carrito = [];
+total = 0;
+cantidad = 0;
+
+document.getElementById("carrito").innerHTML = "";
+document.getElementById("total").textContent = total;
+document.getElementById("cantidad").textContent = cantidad;
+document.getElementById("delivery").textContent = 0;
+}
+
+function calcularDelivery() {
+let km = document.getElementById("km").value;
+let costo = km * 500;
+document.getElementById("delivery").textContent = costo;
+return costo;
+}
+
+function enviarPedido() {
+
+if (carrito.length === 0) {
+alert("Agrega productos primero");
+return;
+}
+
+let nombre = document.getElementById("nombre").value;
+let direccion = document.getElementById("direccion").value;
+let km = document.getElementById("km").value;
+
+if (nombre === "") {
+alert("Escribe tu nombre");
+return;
+}
+
+if (direccion === "") {
+alert("Escribe tu dirección");
+return;
+}
+
+if (km === "") {
+alert("Ingresa los km");
+return;
+}
+
+let delivery = calcularDelivery();
+let totalFinal = total + delivery;
+
+let mensaje = "Pedido de: " + nombre + "\n";
+mensaje += "Dirección: " + direccion + "\n";
+mensaje += "Distancia: " + km + " km\n\n";
+mensaje += "Quiero pedir:\n";
+
+carrito.forEach(function(p) {
+mensaje += "- " + p + "\n";
+});
+
+mensaje += "\nCantidad: " + cantidad;
+mensaje += "\nDelivery: " + delivery + " CLP";
+mensaje += "\nTotal final: " + totalFinal + " CLP";
+
+let url = "https://wa.me/56954590871?text=" + encodeURIComponent(mensaje);
+
+window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+
+</html>
